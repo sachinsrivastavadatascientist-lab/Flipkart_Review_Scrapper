@@ -17,7 +17,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from fake_useragent import UserAgent
-# from src.logger import logging
+from src.logger import logging
 from src.exception import CustomException
 
 # ---------- DRIVER CONFIG ----------
@@ -104,16 +104,19 @@ class Scrapper:
 
     def initate_Scrapping(self,product_name):
         try:
+
+            logging.info("intiated_scrapping_block")
         
             flipkart_url = "https://www.flipkart.com/search?q=" + product_name
             flipkart_page_html = self.get_page_html(flipkart_url)
 
             bigbox = flipkart_page_html.find_all("div", {"class":"tUxRFH"})
 
-    
+            
 
             for i in bigbox:
-
+                
+                logging.info("iterating product_box")
                 title_tag = i.find("div", {"class": "KzDlHZ"})
                 Model = title_tag.get_text(strip=True)
                 productlink = "https://www.flipkart.com" + i.a['href']
@@ -138,6 +141,7 @@ class Scrapper:
                 links = nav_tag.find_all('a') 
 
                 for i in links[:-1]:
+                    logging.info("scrapping activated")
                     page_url = "https://www.flipkart.com" + i['href']
                     print("Scraping:", page_url)
 
