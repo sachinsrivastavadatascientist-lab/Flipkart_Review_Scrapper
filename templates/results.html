@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scraped Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Scraped Reviews for: {{ product_name }}</h1>
+        <a class="back-btn" href="/">← Back</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Review</th>
+                    <th>Rating</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Date</th>
+                    <th>Comment</th>
+                    <th>Model</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for review, rating, name, city, date, comment, model in data %}
+                <tr>
+                    <td>{{ review }}</td>
+                    <td>{{ rating }}</td>
+                    <td>{{ name }}</td>
+                    <td>{{ city }}</td>
+                    <td>{{ date }}</td>
+                    <td>{{ comment }}</td>
+                    <td>{{ model }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

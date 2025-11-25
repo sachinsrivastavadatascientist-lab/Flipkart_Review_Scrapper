@@ -1,0 +1,15 @@
+ipykernel
+bs4
+requests
+urllib3
+selenium
+chromedriver-binary
+flask-cors
+gunicorn
+streamlit
+tiktoken
+python-dotenv
+pymongo
+fake_useragent
+
+-e.
